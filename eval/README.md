@@ -167,7 +167,7 @@ Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitz
 
 | Both readers agree | OPQ, 80 snaps | OPA, 47 snaps |
 |---|---|---|
-| Shell | 70 / 75 | 44 / 47 (judged by the shell his coverage implies) |
+| Shell | 70 / 75 | 44 / 47 (judged by the shell the charted coverage implies) |
 | Cover 4 from 2-high | 37 / 38 | 13 / 20 |
 | Pressure | 16 / 17 | 2 / 4 |
 | 4-man rush | 49 / 51 | 30 / 37 |

@@ -128,6 +128,39 @@ zoom crops and a picture of the reader's own marks), `score_wide.py` (scores a r
 - The rule stays: no technique number from the wide goes into the import or a report.
 - One reader a method and 39 snaps: 3 reads either way is noise. 13 against 16 is not a difference. 0 against 13 is.
 
+**First step after the snap (run 17): dropped.** `wide_brief.md` plus one step: follow each lineman for 0.8 s after the snap and work back
+to where he lined up. The reader wrote a line before stepping forward and one after.
+
+| | Exact, 39 wide-only snaps | Exact, 24 frozen-sample snaps from the wide |
+|---|---|---|
+| `wide_brief.md` | 16 | 6 |
+| Run 17, before the step | 16 | 9 |
+| Run 17, after the step | 14 | 5 |
+
+The step changed 21 lines: 7 were right before it, 1 after. Linemen slant and centers climb, so where a man ends up misleads more than it helps.
+Five reads put together (majority line) also stop at 16 of 39.
+
+## Coverage and pressure pre-fill from the wide (12/22)
+Two Opus 5.6 xhigh readers, wide-only games, Coach's own chart as the key. First 40 = the snaps above with the 11/10 prompt. New 40 = snaps no
+reader had seen, with `skill/coverage_brief.md` (shell, rush and coverage only; about 12 to 16 snaps, 7 to 12 minutes a reader). The rule
+"one tap for 4 from 2-high, 3 from 1-high, 0 from nobody deep" was set on the first 40. The new 40 = all 15 blitzes no reader had seen in
+those games plus 25 seeded random snaps, so blitzes are more common there than in a game.
+
+| | First 40 | New 40 |
+|---|---|---|
+| Shell, both agree | 34 / 37 | 36 / 38 |
+| One-tap Cover 4 | 19 / 19 | 18 / 19 |
+| One-tap Cover 3 | 8 / 9 | 7 / 7 |
+| One-tap Cover 0 | - | 4 / 4 |
+| Any other agreed coverage (question, no button) | 2 / 3 | 0 / 2 |
+| One-tap pressure | 3 / 4 | 13 / 13 |
+| One-tap 4-man rush | 28 / 29 | 21 / 22 |
+| Blitzes shown to Coach, as a button or a question | 5 / 6 | 14 / 15 |
+
+- The prompt and the snaps both changed between the two halves, so the jump on blitzes cannot be put down to the brief alone.
+- The one blitz missed by both was a nickel and a backer who triggered on a rollout; Coach's own note calls it a reaction.
+- One opponent. A 2-read swing is noise. Re-score on the next one.
+
 ## Timing bug fixed 12/22
 Strip pictures were taken half a step after the time printed on them (0.5 s on `snap_strip.py`, 0.25 s on the test strips): ffmpeg's `fps`
 filter rounds to the nearest slot. `round=up` fixes it. Every run through 13 used the old strips, so a run on new strips has one more thing changed.

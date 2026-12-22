@@ -89,3 +89,36 @@ def test_bad_read_line_names_the_file(tmp_path):
 
 def test_scorers_import_without_running():
     importlib.import_module("score_opa")
+
+
+def _agreed(tmp_path, a, b):
+    base = {'clip': 7, 'shell_pre': '2-high', 'coverage': 'Cover 4', 'pressure': 'none', 'rushers': 4, 'rush_who': []}
+    files = []
+    for n, r in (('a', a), ('b', b)):
+        f = tmp_path / f'g_{n}.jsonl'
+        f.write_text(json.dumps({**base, **r}) + '\n', encoding='utf-8')
+        files.append(str(f))
+    out = tmp_path / 'agreed.json'
+    subprocess.run([sys.executable, str(ROOT / 'scripts/agreed_calls.py'), *files, '--out', str(out)], check=True, capture_output=True)
+    return json.loads(out.read_text()).get('7', {})
+
+
+def test_agreed_coverage_needs_its_own_shell(tmp_path):
+    three = {'shell_pre': '1-high', 'coverage': 'Cover 3'}
+    assert _agreed(tmp_path, three, three)['rc'] == '3'
+    wrong_shell = {'shell_pre': '2-high', 'coverage': 'Cover 3'}
+    got = _agreed(tmp_path, wrong_shell, wrong_shell)
+    assert 'rc' not in got and got['rcq'] == 'Cover 3'
+    assert 'rc' not in _agreed(tmp_path, three, {})
+
+
+def test_agreed_pressure(tmp_path):
+    blitz = {'pressure': 'blitz', 'rushers': 5, 'rush_who': ['#36 MIKE, A gap']}
+    both = _agreed(tmp_path, blitz, blitz)
+    assert both['rr'] == 'pressure' and '#36' in both['rw']
+    one = _agreed(tmp_path, blitz, {})
+    assert 'rr' not in one and one['rrq'] == 'pressure' and one['rw'].startswith('Reader 1')
+    assert _agreed(tmp_path, {}, {})['rr'] == '4'
+    assert 'rr' not in _agreed(tmp_path, {'rushers': 3}, {'rushers': 3})
+    old_file = {'pressure': None, 'rushers': None}      # October reads have no pressure field
+    assert not {'rr', 'rrq'} & set(_agreed(tmp_path, old_file, old_file))

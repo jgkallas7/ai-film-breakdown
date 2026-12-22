@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
-"""Shell and coverage calls two blind readers agree on, as film-room suggestions for Coach to confirm.
+"""Shell, coverage and pressure calls two blind readers agree on, as film-room suggestions for Coach to confirm.
 
-Coach 11/09: pre-fill agreed coverage calls for him to confirm. Nothing here is a tag: the film room shows
-each one as a suggestion and saves it only when he taps it. Nothing from this file goes into the Hudl import
-or a report.
+Coach 11/09: pre-fill agreed coverage calls to confirm. Coach 12/21: add pressure, and do it from wide film.
+Nothing here is a tag: the film room shows each one as a suggestion and saves it only on a tap. Nothing from this
+file goes into the Hudl import or a report. The readers' instructions are in coverage_brief.md.
 
 Per clip (only clips that exactly two readers read):
-  rs   agreed pre-snap shell: '2' / '1' / '0' / '3'
-  rc   one-tap coverage suggestion, ONLY the two calls the readers have earned:
-         '4' = both wrote Cover 4 and both had a 2-high shell
-         '0' = both wrote Cover 0 and both had nobody deep
-  rcq  any other coverage both wrote (e.g. 'Cover 3'): shown as a question with no button
+  rs   agreed pre-snap shell: '2' / '1' / '0'
+  rc   one-tap coverage suggestion, ONLY the calls the readers have earned, each from the shell that goes with it:
+         '4' from 2-high, '3' from 1-high, '0' with nobody deep
+  rcq  any other coverage both wrote (e.g. 'Cover 6'): shown as a question with no button
+  rr   one-tap rush suggestion: 'pressure' = both wrote blitz; '4' = both wrote none with 4 rushers
+  rrq  only one reader saw a blitz or a sim, or either wrote a sim: a question with no button
+  rn   2 = these calls come from two readers (the page then shows how often that has been right)
+  rw   who came, in each reader's words (with rr = 'pressure' or rrq)
 
-Why only 4 and 0 (OPQ defense in the OPA game, Coach's blind chart, gold/score_opa.py): when both readers wrote
-Cover 4 or Cover 0 they matched Coach 24 of 24 (October) and 11 of 11 (11/09, same snaps as October's chunk c).
-When both wrote anything else they were 0 of 2 and 0 of 1 (clips 101, 130). Every reader's coverage call
-followed his own shell call, so an agreed call is "two readers saw the same shell", not a read of the rotation.
-OPQ played Cover 4 on about 4 of 5 charted snaps; on a team that rotates, expect the 4 / 0 number to drop.
-Re-score it against Coach's calls each opponent before trusting it.
+What earned them (Opus 5.6 readers, OPQ defense, wide-only film, Coach's own chart, 12/22):
+                                            4         3        0       pressure one-tap   blitzes put in front of Coach
+  first 40 snaps (used to pick the rule)   19 of 19  8 of 9   none    3 of 4             5 of 6 (2 as questions)
+  next 40 snaps, not seen before           18 of 19  7 of 7   4 of 4  13 of 13           14 of 15 (1 as a question)
+Any other agreed coverage was right 2 of 5. The second 40 held 15 blitzes on purpose, more than a normal game.
+One opponent only: re-score against Coach's calls on each new one (eval/score_opa.py) before trusting it.
 
 usage: python3 -I agreed_calls.py reads/x_a.jsonl reads/x_b.jsonl [more.jsonl ...] [--out agreed.json]
-  The film-room builder merges the JSON into each snap:  sn.update(agreed.get(str(clip), {}))
+  One game at a time (clips are matched by number). The film-room builder merges the JSON into each snap:
+  sn.update(agreed.get(str(clip), {}))
 """
 import collections
 import json
@@ -40,6 +44,32 @@ def cov_of(d):
     v = d.get('coverage') or (d.get('def') or {}).get('coverage')
     m = re.fullmatch(r'\s*cover\s*([0-9])\s*', str(v or '').lower())
     return m.group(1) if m else None
+
+
+EARNED = {('4', '2'), ('3', '1'), ('0', '0')}      # (coverage, shell) pairs that get a button
+
+
+def rush_of(d):
+    """'pressure' / 'sim' / '4' / 'other' (stunt, 3-man rush, 5+ with no blitzer named) / None when he made no call."""
+    v = str(d.get('pressure') or '').strip().lower()
+    if v.startswith('blitz'):
+        return 'pressure'
+    if v.startswith('sim'):
+        return 'sim'
+    if v.startswith('none') and d.get('rushers') == 4:
+        return '4'
+    return 'other' if v.startswith(('none', 'stunt')) else None
+
+
+def who(rd):
+    """Both readers' rushers in their own words, so Coach knows who to watch."""
+    out = []
+    for i, d in enumerate(rd, 1):
+        w = d.get('rush_who')
+        w = [w] if isinstance(w, str) else (w or [])
+        if w:
+            out.append(f'Reader {i}: ' + '; '.join(str(x) for x in w))
+    return ' | '.join(out)
 
 
 def main(argv):
@@ -74,16 +104,25 @@ def main(argv):
         if s1 and s1 == s2:
             row['rs'] = s1
         if c1 and c1 == c2:
-            if s1 == s2 and (c1, s1) in (('4', '2'), ('0', '0')):
+            if s1 == s2 and (c1, s1) in EARNED:
                 row['rc'] = c1
             else:
                 row['rcq'] = 'Cover ' + c1
+        r1, r2 = rush_of(rd[0]), rush_of(rd[1])
+        if r1 == r2 and r1 in ('pressure', '4'):
+            row['rr'] = r1
+        elif {'pressure', 'sim'} & {r1, r2}:
+            row['rrq'] = 'pressure'
+        if (row.get('rr') == 'pressure' or 'rrq' in row) and who(rd):
+            row['rw'] = who(rd)
         if row:
+            row['rn'] = 2
             res[str(clip)] = row
         n['shell agreed' if 'rs' in row else 'shell split / none'] += 1
-        n['coverage one-tap (4 / 0)' if 'rc' in row else 'coverage question' if 'rcq' in row else 'coverage: no agreed call'] += 1
+        n['coverage one-tap (4 / 3 / 0)' if 'rc' in row else 'coverage question' if 'rcq' in row else 'coverage: no agreed call'] += 1
+        n['pressure one-tap' if row.get('rr') == 'pressure' else 'pressure question' if 'rrq' in row else '4-man one-tap' if 'rr' in row else 'rush: no agreed call'] += 1
     for clip, row in res.items():
-        print(f"{clip:>4}  shell {row.get('rs', '-'):>2}  one-tap {row.get('rc', '-'):>2}  question {row.get('rcq', '-')}")
+        print(f"{clip:>4}  shell {row.get('rs', '-'):>2}  one-tap {row.get('rc', '-'):>2}  question {row.get('rcq', '-'):>7}  rush {row.get('rr') or ('?' if 'rrq' in row else '-')}")
     print()
     for k, v in sorted(n.items()):
         print(f'{v:>4}  {k}')

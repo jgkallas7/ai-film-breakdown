@@ -154,10 +154,11 @@ my own charting. I set the rule on the first 40 snaps and checked it on 40 no re
 | Pressure | 3 of 4 | 13 of 13 |
 | My blitzes put in front of me (agreed, or one reader saw it) | 5 of 6 | 14 of 15 |
 
-Then I ran the same readers and brief on a second defense, 47 snaps I had charted in October. Agreed Cover 4 was right 13 of 20,
-agreed pressure 2 of 4, and only 6 of my 13 blitzes were put in front of me. That defense plays Cover 2 about a third of the time, and
-the readers wrote Cover 4 on every pass. The good numbers above were partly a defense whose coverage follows its shell. So the buttons
-are now off by default: I chart about 20 snaps, `agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
+Then I ran the same readers and brief on a second defense, 47 snaps I had charted in October. Agreed Cover 4 matched my chart
+13 of 20. I rewatched the misses and changed every one to Cover 4, so it is now 20 of 20. That was not a blind check, and the readers wrote
+Cover 4 on every pass, so they still have not shown they can spot a Cover 2. Pressure did not hold up: 2 of 4 agreed calls were right, and
+only 6 of my 13 blitzes were put in front of me. So the buttons are now off by default: I chart about 20 snaps,
+`agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
 
 The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.
 

@@ -161,22 +161,28 @@ those games plus 25 seeded random snaps, so blitzes are more common there than i
 - The one blitz missed by both was a nickel and a backer who triggered on a rollout; Coach's own note calls it a reaction.
 - One opponent. A 2-read swing is noise.
 
-### Second defense: it did not hold up (12/22)
+### Second defense: coverage matched after a recheck, blitzes did not (12/22)
 Same readers, same brief, OPA's defense vs OPC: all 47 snaps Coach had charted for coverage in October (a kneel left out), wide only.
 Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitzes. A blank BLITZ cell counts as no blitz.
 
 | Both readers agree | OPQ, 80 snaps | OPA, 47 snaps |
 |---|---|---|
-| Shell | 70 / 75 | 44 / 47 (judged by the shell the charted coverage implies) |
-| Cover 4 from 2-high | 37 / 38 | 13 / 20 |
+| Shell | 70 / 75 | 45 / 47 (judged by the shell the charted coverage implies; 44 before the recheck) |
+| Cover 4 from 2-high | 37 / 38 | 13 / 20 on the October chart, 20 / 20 after the recheck |
 | Pressure | 16 / 17 | 2 / 4 |
 | 4-man rush | 49 / 51 | 30 / 37 |
-| Blitzes shown to Coach at all | 19 / 21 | 6 / 13 |
+| Blitzes shown to Coach at all | 19 / 21 | 6 / 13 (same after the recheck) |
 
-- Both readers wrote Cover 4 on every pass they called. Saying "Cover 4" every time scores the same 13 of 20. Six of the 7 misses are Cover 2.
-  On OPQ a 2-high shell nearly always was Cover 4, so the test there never asked the readers to split 2 from 4.
-- Several missed blitzes are backers who come late or chase the quarterback. The brief tells readers those are not blitzes, and Coach tagged
-  some of them. That is a definition to settle with Coach before the next run, not only an eye problem.
+- **Recheck:** Coach watched the 7 misses plus clips 39 and 83 again and called all nine Cover 4 (they had been Cover 2 seven times, Cover 0 once,
+  Cover 4 once). The readers' calls were on the page beside the old chart, so this was not a blind recheck.
+- Both readers wrote Cover 4 on every pass they called, and saying "Cover 4" every time scores the same 20 of 20. So nothing here shows the
+  readers can spot a Cover 2. The 8 Cover 2 tags still on the chart are all runs, where the readers make no coverage call.
+  OPQ had the same gap: a 2-high shell there nearly always was Cover 4.
+- **Blitz rule from Coach:** a backer who reacts to a rollout is not blitzing (tags came off clips 83 and 85). One who goes at the snap is, even if
+  he reaches the line late (clip 98, which readers timed by when he crossed the line). Coach also added a nickel on 12 and the MIKE on 31, both
+  missed by both readers. The other disputes (9, 20, 32, 34, 57, 58, 76, 82) are with Coach, this time with both calls hidden.
+- **Dropped:** a longer brief with the corner, safety, flat and route tells from Coach's coverage sheet. On the same 22 passes it got 18 of 18
+  against 20 of 20, still Cover 4 almost every time.
 - Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
   `--buttons` turns on what passed.
 

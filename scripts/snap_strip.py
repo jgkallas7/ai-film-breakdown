@@ -24,8 +24,9 @@ a = ap.parse_args()
 out = Path(a.work) / "strips"; out.mkdir(exist_ok=True)
 for c in a.clips:
     mp4 = Path(a.work) / (a.angle or ("clips_tight" if a.tight else "clips")) / f"Clip {c:03d}.mp4"
+    # round=up: without it ffmpeg rounds to the nearest slot and tile i shows (i + 0.5) * step, half a step later than its stamp
     with tempfile.TemporaryDirectory() as td:
-        subprocess.run([FF, "-v", "error", "-i", str(mp4), "-vf", f"fps={1 / a.step},scale=480:-1",
+        subprocess.run([FF, "-v", "error", "-i", str(mp4), "-vf", f"fps={1 / a.step}:round=up,scale=480:-1",
                         f"{td}/f%03d.jpg"], check=True)
         frames = sorted(Path(td).glob("f*.jpg"))
         tiles = []

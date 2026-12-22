@@ -44,17 +44,25 @@ import glob, io, json, re, sys, zipfile
 from pathlib import Path
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gold"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
 import gold_lib  # noqa: E402  (line parsing + the one front-family rule)
 
 
 def load(cfg, base, n):
-    reads = {}
+    reads, src, twice = {}, {}, {}
     for f in sorted(glob.glob(str(base / cfg["reads"]))):
-        for line in open(f):
+        for i, line in enumerate(open(f, encoding="utf-8-sig"), 1):
             if line.strip():
-                d = json.loads(line)
-                reads[int(d["clip"])] = d
+                try:
+                    d = json.loads(line)
+                    c = int(d["clip"])
+                except (ValueError, KeyError, TypeError) as e:
+                    raise SystemExit(f"{f}, line {i}: not a clip read ({e}). Fix or delete that line, then build again.")
+                if c in src and src[c] != f:
+                    twice.setdefault((Path(src[c]).name, Path(f).name), []).append(c)
+                reads[c], src[c] = d, f
+    for (a, b), cl in twice.items():            # blind pairs: the last file used to win without a word
+        print(f"WARNING: {len(cl)} clips read in both {a} and {b}; {b} is the one used: {cl[:15]}{' ...' if len(cl) > 15 else ''}")
     missing = sorted(set(range(1, n + 1)) - set(reads))
     if missing:
         # with Assist, unread clips are fine: Assist supplies the game data, they just lack front reads
@@ -63,7 +71,7 @@ def load(cfg, base, n):
         for c in missing:
             reads[c] = {"clip": c, "snap": None, "kind": None}
     for f in sorted(glob.glob(str(base / cfg["forms"]))) if cfg.get("forms") else []:
-        for line in open(f):
+        for line in open(f, encoding="utf-8-sig"):
             if line.strip():
                 d = json.loads(line)
                 c = int(d["clip"])
@@ -74,7 +82,7 @@ def load(cfg, base, n):
                         reads[c]["hc_form_check"] = f"formation '{d['off_form']}' is a guess: {(d.get('note') or '')[:90]}"
     ov = cfg.get("overrides") and base / cfg["overrides"]
     if ov and ov.exists():
-        for line in ov.open():
+        for line in ov.open(encoding="utf-8-sig"):
             if line.strip():
                 d = json.loads(line)
                 reads[int(d["clip"])].update({k: v for k, v in d.items() if k != "clip"})
@@ -85,6 +93,8 @@ def pos(spot, direction):
     """Yards to the opponent's goal line for an offense moving `direction` on screen."""
     if not spot or spot.get("yd") is None:
         return None
+    if spot.get("half") != "mid" and spot["yd"] != 50 and (direction not in ("left", "right") or spot.get("half") not in ("left", "right")):
+        return None                          # side of the field unknown: a blank beats a spot on the wrong half
     if spot.get("half") == "mid" or spot["yd"] == 50:
         return 50
     toward = (spot["half"] == "right") == (direction == "right")
@@ -100,7 +110,7 @@ def yard_ln(p):
 def hash_lr(h, direction):
     if h == "middle":
         return "M"
-    if h not in ("near", "far"):
+    if h not in ("near", "far") or direction not in ("left", "right"):
         return None
     # moving screen-left: offense's right = far side; moving right: right = near side
     return ("R" if h == "far" else "L") if direction == "left" else ("R" if h == "near" else "L")
@@ -396,7 +406,7 @@ DEFAULT_COLS = ["PLAY #", "ODK", "DN", "DIST", "YARD LN", "HASH", "PLAY TYPE", "
 
 def main(cfg_path, frames_only=False):
     cfg_path = Path(cfg_path).resolve(); base = cfg_path.parent
-    cfg = json.loads(cfg_path.read_text())
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
     if frames_only:                      # for compare_tags.py: our reads (+Assist) without Coach's export
         cfg.pop("export", None)
         cfg["out"] = cfg["out"].replace(".xlsx", "_frames_only.xlsx")

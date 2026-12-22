@@ -96,7 +96,7 @@ not uniform, so that spot is a judgment call.
   of them can be re-tested.
 - **An older rule came out too.** "Write the tighter technique when unsure" cost six reads.
 - **Model and effort.** The two current models split the numbers (one better on family, the other on the line), so
-  the model is not the bottleneck. Lowering the reasoning effort was a clear loss.
+  the model was not the bottleneck then (Opus 5.6 changed that, below). Lowering the reasoning effort was a clear loss.
 - **The lean brief was much worse on fronts** but read the shell, the blitz and the coverage as well as the
   full brief. The worked examples and rules earn their place on the line, not on those calls.
 - Still no run is near the 95% auto-accept bar on the exact line. On the front *family*, agreed reads were right
@@ -122,8 +122,27 @@ wide-angle only.
 | Exact defensive line, per read | 0 of 100 | 14 of 34 |
 | My blitzes caught | 0 of 6 | 4 of 6 |
 
-The camera decides what the readers can do. From the wide they cannot read technique numbers at all, they miss
+The camera decides what the readers can do. These November readers could not read technique numbers from the wide at all, they missed
 blitzes, and an agreed coverage is right about three times in four. The full table is in `eval/README.md`.
+
+### December: the same tests on Opus 5.6
+
+Same frozen snaps, same prompts, same rules as run 5.
+
+| Readers | Front family (of 48) | Exact line | Fair line | 3-technique side | Right when both agree (fair line) |
+|---|---|---|---|---|---|
+| Fable 5.2 (run 5) | 42 | 20 | 22 | 35 | 70% |
+| Opus 5.5 (run 6) | 37 | 25 | 27 | 35 | 65% |
+| **Opus 5.6 (run 12)** | **44** | **32** | **34** | **44** | **79%** |
+| Opus 5.6, medium effort (run 13) | 41 | 30 | 30 | 40 | 70% |
+
+On the four wide-only games (40 snaps, same prompt), coverage went from 20 right to 30, shell from 27 to 34, and blitzes caught from 0 of 6
+to 4. Technique numbers went from 0 exact lines to 13 of 39, which sounds better than it is: always guessing the most common line gets 12.
+I tried three more ways to read the line from the wide (marking helmets and field paint, calibrating on charted snaps from the same game,
+and solving the camera position from the paint). None passed 16. The press-box camera looks along the line of scrimmage, so six inches of
+helmet height moves a man most of a yard. The end-zone angle is the fix, not a better prompt.
+
+The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.
 
 ## Lessons from the calibration log
 

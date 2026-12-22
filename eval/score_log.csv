@@ -13,3 +13,5 @@ date,label,run,seed,brief,reads,family,exact_line,core,three_side,nose,agree,acc
 2026-11-09,run9: run-5 setup at medium effort,gold_run9,1,059416fe35,48,0.646,0.229,0.354,0.667,0.479,0.25,0.333,0.646,0.708,0.765,fable-5-2,run-3 rule files (commit 2d4abe5),0.271,0.333,0.38
 2026-11-09,"run10: live rule files 11/09 (end reworded, tighter rule out, OPQ lines kept)",gold_run10,1,059416fe35,48,0.875,0.312,0.542,0.729,0.75,0.333,0.375,0.875,0.875,0.952,fable-5-2,"live 11/09, OPQ lines kept",0.438,0.583,0.571
 2026-11-09,run11: run10 minus the six OPQ-derived front_brief lines,gold_run11,1,059416fe35,48,0.854,0.417,0.583,0.771,0.812,0.583,0.5,0.854,0.917,0.909,fable-5-2,live 11/09 minus front_brief OPQ lines,0.5,0.625,0.6
+2026-12-22,"run12: opus 5.6, same snaps, prompts and rules as run 5",gold_run12_opus56,1,059416fe35,48,0.917,0.667,0.812,0.917,0.896,0.792,0.737,0.917,0.917,0.955,opus-5-6,run-3 rule files (commit 2d4abe5),0.708,0.792,0.789
+2026-12-22,run13: run 12 at medium effort,gold_run13_medium,1,059416fe35,48,0.854,0.625,0.771,0.833,0.833,0.833,0.7,0.854,0.958,0.87,opus-5-6,run-3 rule files (commit 2d4abe5),0.625,0.833,0.7

@@ -1,0 +1,7 @@
+imageio-ffmpeg
+numpy
+openpyxl
+opencv-python-headless
+pandas
+pillow
+pytest

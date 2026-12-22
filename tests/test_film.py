@@ -91,7 +91,7 @@ def test_scorers_import_without_running():
     importlib.import_module("score_opa")
 
 
-def _agreed(tmp_path, a, b):
+def _agreed(tmp_path, a, b, *extra, stdout=False):
     base = {'clip': 7, 'shell_pre': '2-high', 'coverage': 'Cover 4', 'pressure': 'none', 'rushers': 4, 'rush_who': []}
     files = []
     for n, r in (('a', a), ('b', b)):
@@ -99,26 +99,44 @@ def _agreed(tmp_path, a, b):
         f.write_text(json.dumps({**base, **r}) + '\n', encoding='utf-8')
         files.append(str(f))
     out = tmp_path / 'agreed.json'
-    subprocess.run([sys.executable, str(ROOT / 'scripts/agreed_calls.py'), *files, '--out', str(out)], check=True, capture_output=True)
-    return json.loads(out.read_text()).get('7', {})
+    p = subprocess.run([sys.executable, str(ROOT / 'scripts/agreed_calls.py'), *files, '--out', str(out), *extra],
+                       check=True, capture_output=True, text=True)
+    return p.stdout if stdout else json.loads(out.read_text()).get('7', {})
+
+
+THREE = {'shell_pre': '1-high', 'coverage': 'Cover 3'}
+BLITZ = {'pressure': 'blitz', 'rushers': 5, 'rush_who': ['#36 MIKE, A gap']}
+
+
+def test_no_buttons_until_this_defense_is_scored(tmp_path):
+    got = _agreed(tmp_path, BLITZ, BLITZ)
+    assert not {'rc', 'rr'} & set(got)
+    assert got['rcq'] == 'Cover 4' and got['rrq'] == 'both' and '#36' in got['rw']
 
 
 def test_agreed_coverage_needs_its_own_shell(tmp_path):
-    three = {'shell_pre': '1-high', 'coverage': 'Cover 3'}
-    assert _agreed(tmp_path, three, three)['rc'] == '3'
+    assert _agreed(tmp_path, THREE, THREE, '--buttons', '3')['rc'] == '3'
     wrong_shell = {'shell_pre': '2-high', 'coverage': 'Cover 3'}
-    got = _agreed(tmp_path, wrong_shell, wrong_shell)
+    got = _agreed(tmp_path, wrong_shell, wrong_shell, '--buttons', '3')
     assert 'rc' not in got and got['rcq'] == 'Cover 3'
-    assert 'rc' not in _agreed(tmp_path, three, {})
+    assert not {'rc', 'rcq'} & set(_agreed(tmp_path, THREE, {}, '--buttons', '3,4'))
 
 
 def test_agreed_pressure(tmp_path):
-    blitz = {'pressure': 'blitz', 'rushers': 5, 'rush_who': ['#36 MIKE, A gap']}
-    both = _agreed(tmp_path, blitz, blitz)
-    assert both['rr'] == 'pressure' and '#36' in both['rw']
-    one = _agreed(tmp_path, blitz, {})
-    assert 'rr' not in one and one['rrq'] == 'pressure' and one['rw'].startswith('Reader 1')
-    assert _agreed(tmp_path, {}, {})['rr'] == '4'
-    assert 'rr' not in _agreed(tmp_path, {'rushers': 3}, {'rushers': 3})
+    on = ('--buttons', 'pressure,4man')
+    assert _agreed(tmp_path, BLITZ, BLITZ, *on)['rr'] == 'pressure'
+    one = _agreed(tmp_path, BLITZ, {}, *on)
+    assert 'rr' not in one and one['rrq'] == 'one' and one['rw'].startswith('Reader 1')
+    assert _agreed(tmp_path, {}, {}, *on)['rr'] == '4'
+    assert 'rr' not in _agreed(tmp_path, {'rushers': 3}, {'rushers': 3}, *on)
     old_file = {'pressure': None, 'rushers': None}      # October reads have no pressure field
-    assert not {'rr', 'rrq'} & set(_agreed(tmp_path, old_file, old_file))
+    assert not {'rr', 'rrq'} & set(_agreed(tmp_path, old_file, old_file, *on))
+
+
+@pytest.mark.parametrize("cov,blitz,want", [("4", "", "Cover 4 1 / 1"), ("2", "MIKE", "Cover 4 0 / 1"), ("2 High", "", None)])
+def test_key_scores_the_agreed_calls(tmp_path, cov, blitz, want):
+    key = tmp_path / 'coach.csv'
+    key.write_text(f'PLAY #,COVERAGE,BLITZ\n7,{cov},{blitz}\n8,4,\n', encoding='utf-8')
+    text = ' '.join(_agreed(tmp_path, {}, {}, '--key', str(key), stdout=True).split())
+    assert (want in text) if want else ('Cover 4 1 / 1' not in text and 'Cover 4 0 / 1' not in text)
+    assert ('blitzes shown at all 0 / 1' in text) == bool(blitz)

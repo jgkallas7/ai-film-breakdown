@@ -106,8 +106,8 @@ not uniform, so that spot is a judgment call.
 
 When both blind readers agreed on a coverage, they matched my call 24 of 26 times in October and 11 of 12 on the
 newer model. `scripts/agreed_calls.py` pre-fills an agreed call in the film room for me to confirm. Since December
-it also pre-fills Cover 3 and pressure, and it works from the wide angle (numbers below). Nothing is saved or printed
-until I tap.
+it also shows pressure and runs on wide film. A call gets a one-tap button only after the readers have been scored on that
+defense; until then it is a question. Nothing is saved or printed until I tap.
 
 ### The same readers on wide-angle film
 
@@ -144,7 +144,7 @@ helmet height moves a man most of a yard. The end-zone angle is the fix, not a b
 A fourth idea, working back from each lineman's first step after the snap, made the reads worse: of the 21 it changed, 7 were right
 before and 1 after.
 
-**Coverage and pressure from the wide do work now.** Two Opus 5.6 readers with a short brief (`skill/coverage_brief.md`), scored against
+**Coverage and pressure from the wide worked on one defense and not on the next.** Two Opus 5.6 readers with a short brief (`skill/coverage_brief.md`), scored against
 my own charting. I set the rule on the first 40 snaps and checked it on 40 no reader had seen, including 15 blitzes picked on purpose:
 
 | Both readers agree | First 40 | New 40 |
@@ -154,7 +154,10 @@ my own charting. I set the rule on the first 40 snaps and checked it on 40 no re
 | Pressure | 3 of 4 | 13 of 13 |
 | My blitzes put in front of me (agreed, or one reader saw it) | 5 of 6 | 14 of 15 |
 
-It is one opponent, so the numbers get checked again on the next one.
+Then I ran the same readers and brief on a second defense, 47 snaps I had charted in October. Agreed Cover 4 was right 13 of 20,
+agreed pressure 2 of 4, and only 6 of my 13 blitzes were put in front of me. That defense plays Cover 2 about a third of the time, and
+the readers wrote Cover 4 on every pass. The good numbers above were partly a defense whose coverage follows its shell. So the buttons
+are now off by default: I chart about 20 snaps, `agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
 
 The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.
 

@@ -7,26 +7,29 @@ file goes into the Hudl import or a report. The readers' instructions are in cov
 
 Per clip (only clips that exactly two readers read):
   rs   agreed pre-snap shell: '2' / '1' / '0'
-  rc   one-tap coverage suggestion, ONLY the calls the readers have earned, each from the shell that goes with it:
-         '4' from 2-high, '3' from 1-high, '0' with nobody deep
-  rcq  any other coverage both wrote (e.g. 'Cover 6'): shown as a question with no button
-  rr   one-tap rush suggestion: 'pressure' = both wrote blitz; '4' = both wrote none with 4 rushers
-  rrq  only one reader saw a blitz or a sim, or either wrote a sim: a question with no button
-  rn   2 = these calls come from two readers (the page then shows how often that has been right)
-  rw   who came, in each reader's words (with rr = 'pressure' or rrq)
+  rcq  a coverage both wrote (e.g. 'Cover 4'): shown as a question with no button
+  rrq  'both' = both readers saw a blitz; 'one' = only one did, or either wrote a sim: a question with no button
+  rw   who came, in each reader's words
+  rn   2 = these calls come from two readers
+  rc   one-tap coverage and
+  rr   one-tap rush ('pressure', or '4' = both wrote none with 4 rushers): only for the calls named in --buttons
 
-What earned them (Opus 5.6 readers, OPQ defense, wide-only film, Coach's own chart, 12/22):
-                                            4         3        0       pressure one-tap   blitzes put in front of Coach
-  first 40 snaps (used to pick the rule)   19 of 19  8 of 9   none    3 of 4             5 of 6 (2 as questions)
-  next 40 snaps, not seen before           18 of 19  7 of 7   4 of 4  13 of 13           14 of 15 (1 as a question)
-Any other agreed coverage was right 2 of 5. The second 40 held 15 blitzes on purpose, more than a normal game.
-One opponent only: re-score against Coach's calls on each new one (eval/score_opa.py) before trusting it.
+Buttons are OFF until the readers have been scored on THIS defense. On OPQ (80 wide-only snaps, 12/22) agreed Cover 4 / 3 / 0
+was right 56 of 58 and agreed pressure 16 of 17. On the next defense, OPA vs OPC (47 wide-only snaps), the same readers wrote Cover 4 on
+every pass and were right 13 of 20, because that defense also plays Cover 2; agreed pressure was right 2 of 4 and 7 of Coach's
+13 blitzes were not shown at all. The agreed shell held up on both.
+
+So on each new defense: Coach charts about 20 snaps without seeing the reads, --key scores the agreed calls against them, and
+--buttons turns on only what passed.
 
 usage: python3 -I agreed_calls.py reads/x_a.jsonl reads/x_b.jsonl [more.jsonl ...] [--out agreed.json]
+                                  [--key coach_export.xlsx|.csv] [--buttons 4,3,0,pressure,4man]
+  --key needs the columns PLAY # (= clip number), COVERAGE and BLITZ, as Hudl exports them.
   One game at a time (clips are matched by number). The film-room builder merges the JSON into each snap:
   sn.update(agreed.get(str(clip), {}))
 """
 import collections
+import csv
 import json
 import re
 import sys
@@ -46,7 +49,7 @@ def cov_of(d):
     return m.group(1) if m else None
 
 
-EARNED = {('4', '2'), ('3', '1'), ('0', '0')}      # (coverage, shell) pairs that get a button
+EARNED = {('4', '2'), ('3', '1'), ('0', '0')}      # (coverage, shell) pairs that can get a button
 
 
 def rush_of(d):
@@ -72,14 +75,63 @@ def who(rd):
     return ' | '.join(out)
 
 
+def load_key(path):
+    """Coach's export -> {clip: (coverage digit or None, blitz True / False)}. Only rows where Coach wrote a coverage count."""
+    if path.lower().endswith('.xlsx'):
+        import openpyxl
+        rows = list(openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0].iter_rows(values_only=True))
+    else:
+        rows = list(csv.reader(open(path, encoding='utf-8-sig')))
+    head = [str(x or '').strip().upper() for x in rows[0]]
+    missing = [c for c in ('PLAY #', 'COVERAGE', 'BLITZ') if c not in head]
+    if missing:
+        raise SystemExit(f"{path}: no column {', '.join(missing)}")
+    key = {}
+    for r in rows[1:]:
+        d = dict(zip(head, r))
+        cov = str(d['COVERAGE'] or '').strip()
+        if not cov or d['PLAY #'] in (None, ''):
+            continue
+        m = re.match(r'(?:cover\s*)?([0-9])(?!\s*-?high)', cov.lower())
+        b = str(d['BLITZ'] or '').strip().upper()
+        blitz = b not in ('', 'NONE', '?') and 'STUNT' not in b and 'BLUFF' not in b
+        key[int(float(d['PLAY #']))] = (m.group(1) if m else None, blitz)
+    return key
+
+
+def print_score(calls, key):
+    """Right / total for each kind of agreed call, against Coach's chart."""
+    n = collections.Counter()
+    for clip, (cov, rush) in calls.items():
+        if clip not in key:
+            continue
+        kc, kb = key[clip]
+        if cov and kc:
+            n[f'Cover {cov}', cov == kc] += 1
+        if rush in ('pressure', '4'):
+            n['pressure' if rush == 'pressure' else '4man', kb == (rush == 'pressure')] += 1
+        if kb:
+            n['blitzes shown at all', rush in ('pressure', 'one')] += 1
+    print("\nAgainst Coach's chart (right / total):")
+    for name in sorted({k for k, _ in n}):
+        print(f"  {name:<22}{n[name, True]:>3} / {n[name, True] + n[name, False]}")
+
+
 def main(argv):
-    out, paths = None, []
+    out, key, buttons, paths = None, None, set(), []
     it = iter(argv)
     for a in it:
         if a == '--out':
             out = next(it)
+        elif a == '--key':
+            key = load_key(next(it))
+        elif a == '--buttons':
+            buttons = {b.strip() for b in next(it).split(',') if b.strip()}
         else:
             paths.append(a)
+    bad = buttons - {'4', '3', '0', 'pressure', '4man'}
+    if bad:
+        raise SystemExit(f"--buttons: unknown {', '.join(sorted(bad))}")
     if len(paths) < 2:
         raise SystemExit(__doc__)
     by = collections.defaultdict(list)
@@ -92,7 +144,7 @@ def main(argv):
             if d.get('snap') is False or d.get('clip') is None:
                 continue
             by[int(d['clip'])].append(d)
-    res, n = {}, collections.Counter()
+    res, calls, n = {}, {}, collections.Counter()
     for clip in sorted(by):
         rd = by[clip]
         if len(rd) != 2:
@@ -104,28 +156,34 @@ def main(argv):
         if s1 and s1 == s2:
             row['rs'] = s1
         if c1 and c1 == c2:
-            if s1 == s2 and (c1, s1) in EARNED:
+            if c1 in buttons and s1 == s2 and (c1, s1) in EARNED:
                 row['rc'] = c1
             else:
                 row['rcq'] = 'Cover ' + c1
         r1, r2 = rush_of(rd[0]), rush_of(rd[1])
-        if r1 == r2 and r1 in ('pressure', '4'):
-            row['rr'] = r1
-        elif {'pressure', 'sim'} & {r1, r2}:
-            row['rrq'] = 'pressure'
-        if (row.get('rr') == 'pressure' or 'rrq' in row) and who(rd):
+        rush = r1 if r1 == r2 and r1 in ('pressure', '4') else 'one' if {'pressure', 'sim'} & {r1, r2} else None
+        if rush == 'pressure' and 'pressure' in buttons:
+            row['rr'] = 'pressure'
+        elif rush == '4' and '4man' in buttons:
+            row['rr'] = '4'
+        elif rush in ('pressure', 'one'):
+            row['rrq'] = 'both' if rush == 'pressure' else 'one'
+        if rush in ('pressure', 'one') and who(rd):
             row['rw'] = who(rd)
+        calls[clip] = (c1 if c1 == c2 and (c1, s1) in EARNED and s1 == s2 else None, rush)
         if row:
             row['rn'] = 2
             res[str(clip)] = row
         n['shell agreed' if 'rs' in row else 'shell split / none'] += 1
-        n['coverage one-tap (4 / 3 / 0)' if 'rc' in row else 'coverage question' if 'rcq' in row else 'coverage: no agreed call'] += 1
-        n['pressure one-tap' if row.get('rr') == 'pressure' else 'pressure question' if 'rrq' in row else '4-man one-tap' if 'rr' in row else 'rush: no agreed call'] += 1
+        n['coverage one-tap' if 'rc' in row else 'coverage question' if 'rcq' in row else 'coverage: no agreed call'] += 1
+        n['pressure one-tap' if row.get('rr') == 'pressure' else 'pressure question' if 'rrq' in row else '4-man one-tap' if 'rr' in row else 'no pressure seen, or no call'] += 1
     for clip, row in res.items():
         print(f"{clip:>4}  shell {row.get('rs', '-'):>2}  one-tap {row.get('rc', '-'):>2}  question {row.get('rcq', '-'):>7}  rush {row.get('rr') or ('?' if 'rrq' in row else '-')}")
     print()
     for k, v in sorted(n.items()):
         print(f'{v:>4}  {k}')
+    if key is not None:
+        print_score(calls, key)
     if out:
         with open(out, 'w', encoding='utf-8') as f:
             json.dump(res, f, indent=1)

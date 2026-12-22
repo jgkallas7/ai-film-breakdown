@@ -159,7 +159,26 @@ those games plus 25 seeded random snaps, so blitzes are more common there than i
 
 - The prompt and the snaps both changed between the two halves, so the jump on blitzes cannot be put down to the brief alone.
 - The one blitz missed by both was a nickel and a backer who triggered on a rollout; Coach's own note calls it a reaction.
-- One opponent. A 2-read swing is noise. Re-score on the next one.
+- One opponent. A 2-read swing is noise.
+
+### Second defense: it did not hold up (12/22)
+Same readers, same brief, OPA's defense vs OPC: all 47 snaps Coach had charted for coverage in October (a kneel left out), wide only.
+Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitzes. A blank BLITZ cell counts as no blitz.
+
+| Both readers agree | OPQ, 80 snaps | OPA, 47 snaps |
+|---|---|---|
+| Shell | 70 / 75 | 44 / 47 (judged by the shell his coverage implies) |
+| Cover 4 from 2-high | 37 / 38 | 13 / 20 |
+| Pressure | 16 / 17 | 2 / 4 |
+| 4-man rush | 49 / 51 | 30 / 37 |
+| Blitzes shown to Coach at all | 19 / 21 | 6 / 13 |
+
+- Both readers wrote Cover 4 on every pass they called. Saying "Cover 4" every time scores the same 13 of 20. Six of the 7 misses are Cover 2.
+  On OPQ a 2-high shell nearly always was Cover 4, so the test there never asked the readers to split 2 from 4.
+- Several missed blitzes are backers who come late or chase the quarterback. The brief tells readers those are not blitzes, and Coach tagged
+  some of them. That is a definition to settle with Coach before the next run, not only an eye problem.
+- Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
+  `--buttons` turns on what passed.
 
 ## Timing bug fixed 12/22
 Strip pictures were taken half a step after the time printed on them (0.5 s on `snap_strip.py`, 0.25 s on the test strips): ffmpeg's `fps`

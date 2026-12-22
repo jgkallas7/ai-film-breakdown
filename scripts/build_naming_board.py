@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gold"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eval"))
 import gold_lib  # noqa: E402
 
 # One technique ladder for every tool (gold_lib.ORDER). The old copy here had no "6", so a 6 technique sorted inside the 4.

@@ -95,6 +95,43 @@ What it says:
   (`coach_line`), not in the chart. A cell that is not a full line ("Even", "6 man bear") grades nothing. 10 of 226
   cells needed it.
 
+## Opus 5.6 on the wide-only games (12/22)
+Same prompt as the 11/10 run (only file paths changed), one Opus 5.6 reader, the 40 snaps from the four wide-only games. Fable 5.2 =
+the two 11/10 readers on the same 40 snaps. Always guessing the most common answer: 2-high 23, Cover 4 22, 5-1-3-5 12 exact.
+
+| Right, of the snaps charted | Fable 5.2 (reader 1 / 2) | Opus 5.6 |
+|---|---|---|
+| Shell (40) | 27 / 28 | 34 |
+| Coverage (40) | 20 / 20 | 30 |
+| Blitz yes / no (37) | 31 / 31 | 34 |
+| Blitzes caught (6) | 0 / 0 | 4, with 1 false alarm |
+| Exact line (39) | 0 / 0 | 13 |
+| 3 side (39) | 9 / 6 | 28 |
+
+**Techniques from the wide are still not safe to use.** `wide/` holds the line-only test: `wide_brief.md` (fill the braces), `wide_mark.py` (ruled
+zoom crops and a picture of the reader's own marks), `score_wide.py` (scores a run beside always guessing one line). On the same 39 snaps:
+
+| Method (Opus 5.6, one reader each) | Exact | Both inside men | 3 side |
+|---|---|---|---|
+| Old prompt | 13 | 18 | 28 |
+| `wide_brief.md`: mark helmets and paint, read the spacing | 16 | 21 | 26 |
+| The same + 4 charted snaps per game to calibrate on | 16 | 18 | 25 |
+| Always 5-1-3-5 | 12 | 15 | 25 |
+
+- When all three reads gave the same 3 side (24 snaps) they were right on 20. When they split (15), the majority was right on 6. But always
+  saying "right" gets 19 of those 24 on this defense, so agreement is a flag, not proof.
+- On 24 snaps from the frozen sample read from the wide only, one reader had 6 exact and the 3 side on 17. The best constant guess gets
+  3 and 11. The end-zone angle on the same snaps: 32 exact of 48 reads.
+- Why: the paint puts the press-box camera about 12 yds up and 60 yds from the line, looking along it. Six inches of helmet height moves a
+  man about 0.8 yd in the picture, more than the step from a 1 to a 2i. Solving the camera from the paint and fitting whole lines to the
+  marks scored 13 of 56 exact against the reader's 20, so it was dropped.
+- The rule stays: no technique number from the wide goes into the import or a report.
+- One reader a method and 39 snaps: 3 reads either way is noise. 13 against 16 is not a difference. 0 against 13 is.
+
+## Timing bug fixed 12/22
+Strip pictures were taken half a step after the time printed on them (0.5 s on `snap_strip.py`, 0.25 s on the test strips): ffmpeg's `fps`
+filter rounds to the nearest slot. `round=up` fixes it. Every run through 13 used the old strips, so a run on new strips has one more thing changed.
+
 ## Reading the score
 - **exact line** = every technique right, offense left to right. **family** = EVEN / ODD / TITE / BEAR, scored two ways:
   the reader's own front word, and `family_from_line` = the family code names from his line (`gold_lib.line_family`, the
@@ -120,6 +157,8 @@ What it says:
 | 9 | run 5 at medium effort | 31 | 11 | 13 | 17 | 32 | 23 | 8 / 38% |
 | 10 | live 11/09 rule files: end reworded, "write the tighter one" out, OPQ lines kept | 42 | 15 | 21 | 26 | 35 | 36 | 14 / 57% |
 | 11 | run 10 minus the six OPQ-derived `front_brief.md` lines | 41 | 20 | 24 | 28 | 37 | 39 | 15 / 60% |
+| 12 | run 5 on Opus 5.6 (12/22) | 44 | 32 | 34 | 39 | 44 | 43 | 19 / 79% |
+| 13 | run 12 at medium effort (12/22) | 41 | 30 | 30 | 37 | 40 | 40 | 20 / 70% |
 
 48 reads per run = about 7 points of noise on any one number (3 reads). Compare two runs snap by snap, not by totals.
 No run is near the 95% auto-accept bar on the line. FAMILY is: when two readers agree on the family they are right

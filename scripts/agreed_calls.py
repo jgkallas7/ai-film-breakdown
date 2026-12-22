@@ -8,7 +8,8 @@ file goes into the Hudl import or a report. The readers' instructions are in cov
 Per clip (only clips that exactly two readers read):
   rs   agreed pre-snap shell: '2' / '1' / '0'
   rcq  a coverage both wrote (e.g. 'Cover 4'): shown as a question with no button
-  rrq  'both' = both readers saw a blitz; 'one' = only one did, or either wrote a sim: a question with no button
+  rrq  'both' = both readers saw a blitz; 'one' = only one did, or either wrote a sim: a question with no button;
+       'zero' = neither did, but both had nobody deep: ask Coach anyway, short-yardage run blitzes hide in the pile
   rw   who came, in each reader's words
   rn   2 = these calls come from two readers
   rc   one-tap coverage and
@@ -17,8 +18,8 @@ Per clip (only clips that exactly two readers read):
 Buttons are OFF until the readers have been scored on THIS defense. On OPQ (80 wide-only snaps, 12/22) agreed Cover 4 / 3 / 0
 was right 56 of 58 and agreed pressure 16 of 17. On the next defense, OPA vs OPC (47 wide-only snaps), the same readers wrote Cover 4 on
 every pass: 13 of 20 on the first chart, 20 of 20 after Coach rewatched the misses; agreed pressure went from 2 of 4 to 4 of 4 the
-same way. In that defense's next test (32 snaps) agreed pressure was right 6 of 10, 5 of 12 blitzes were not shown at all, and two Cover 1
-snaps and a Cover 2 were agreed as Cover 4.
+same way. In that defense's next test (32 snaps) agreed pressure went from 6 of 10 to 10 of 10 the same way, and 11 of 16 blitzes were
+shown. Asking on 'zero' snaps too makes that 14 of 16, with one more false question.
 
 So on each new defense: Coach charts about 20 snaps without seeing the reads, --key scores the agreed calls against them, and
 --buttons turns on only what passed.
@@ -112,7 +113,7 @@ def print_score(calls, key):
         if rush in ('pressure', '4'):
             n['pressure' if rush == 'pressure' else '4man', kb == (rush == 'pressure')] += 1
         if kb:
-            n['blitzes shown at all', rush in ('pressure', 'one')] += 1
+            n['blitzes shown at all', rush in ('pressure', 'one', 'zero')] += 1
     print("\nAgainst Coach's chart (right / total):")
     for name in sorted({k for k, _ in n}):
         print(f"  {name:<22}{n[name, True]:>3} / {n[name, True] + n[name, False]}")
@@ -163,12 +164,16 @@ def main(argv):
                 row['rcq'] = 'Cover ' + c1
         r1, r2 = rush_of(rd[0]), rush_of(rd[1])
         rush = r1 if r1 == r2 and r1 in ('pressure', '4') else 'one' if {'pressure', 'sim'} & {r1, r2} else None
+        if s1 == s2 == '0' and rush not in ('pressure', 'one') and None not in (r1, r2):
+            rush = 'zero'
         if rush == 'pressure' and 'pressure' in buttons:
             row['rr'] = 'pressure'
         elif rush == '4' and '4man' in buttons:
             row['rr'] = '4'
         elif rush in ('pressure', 'one'):
             row['rrq'] = 'both' if rush == 'pressure' else 'one'
+        elif rush == 'zero':
+            row['rrq'], row['rw'] = 'zero', 'Nobody deep. Neither reader saw a blitz; check for a run blitz.'
         if rush in ('pressure', 'one') and who(rd):
             row['rw'] = who(rd)
         calls[clip] = (c1 if c1 == c2 and (c1, s1) in EARNED and s1 == s2 else None, rush)

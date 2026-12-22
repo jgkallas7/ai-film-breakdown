@@ -122,6 +122,16 @@ def test_agreed_coverage_needs_its_own_shell(tmp_path):
     assert not {'rc', 'rcq'} & set(_agreed(tmp_path, THREE, {}, '--buttons', '3,4'))
 
 
+def test_nobody_deep_always_asks_about_a_blitz(tmp_path):
+    zero = {'shell_pre': '0-high', 'rushers': 5}
+    got = _agreed(tmp_path, zero, zero, '--buttons', 'pressure,4man')
+    assert got['rrq'] == 'zero' and 'rr' not in got
+    four = {'shell_pre': '0-high'}      # an agreed 4-man rush gives way to the question
+    assert _agreed(tmp_path, four, four, '--buttons', '4man')['rrq'] == 'zero'
+    assert _agreed(tmp_path, {**BLITZ, **four}, zero)['rrq'] == 'one'
+    assert 'rrq' not in _agreed(tmp_path, four, {})
+
+
 def test_agreed_pressure(tmp_path):
     on = ('--buttons', 'pressure,4man')
     assert _agreed(tmp_path, BLITZ, BLITZ, *on)['rr'] == 'pressure'

@@ -190,23 +190,27 @@ Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitz
 OPA's defense vs OPB, 32 wide-only snaps picked for 12 charted blitzes and real Cover 0 / 1 / 2, two readers per brief. The new brief
 timed a rusher by his first move instead of his arrival and made the reader account for every backer.
 
+After Coach rewatched ten disputed clips the numbers are (October chart in brackets):
+
 | | Old brief | New brief |
 |---|---|---|
-| Blitz or not, each reader's calls | 43 / 64 | 42 / 64 |
-| Agreed pressure | 6 / 10 | 7 / 13 |
+| Blitz or not, each reader's calls | 51 / 64 (43) | 50 / 64 (42) |
+| Agreed pressure | 10 / 10 (6) | 11 / 13 (7) |
 | Agreed 4-man rush | 13 / 16 | 13 / 16 |
-| Blitzes shown to Coach at all | 7 / 12 | 8 / 12 |
-| Blitzes shown that Coach charted as none | 6 | 7 |
-| Agreed Cover 4 | 10 / 13 | 11 / 14 |
-| Agreed shell | 23 / 28 | 24 / 29 |
+| Blitzes shown to Coach at all | 11 / 16 (7 / 12) | 12 / 16 (8 / 12) |
+| Shown, but not a blitz | 2 (6) | 3 (7) |
+| Agreed Cover 4 | 13 / 13 (10) | 14 / 14 (11) |
+| Agreed shell | 25 / 28 (23) | 26 / 29 (24) |
 
 - **Not installed.** It found one more blitz and added one more false one.
-- Saying "no blitz" every time scores 40 of 64, so blitz reading here is barely better than a guess.
-- Every reader showed a blitz on 61, 97, 100 and 108, which Coach charted as none. No reader showed one on 45, 69 and 110, which he charted as blitzes.
-  Nobody has rewatched these clips; the OPC recheck went the readers' way, but that does not settle these.
-- **Cover 1 and Cover 2 were missed.** Clips 14 and 30 (Cover 1) and 36 (Cover 2) were agreed Cover 4 under both briefs. Saying "Cover 4" every time
-  scores the same.
+- **Recheck:** Coach changed 61, 97, 100 and 108 to blitzes and 14, 30 and 36 to Cover 4, all as the readers had them. He kept 45 and 110 as blitzes,
+  which no reader saw. On 69 he answered "not sure, run blitz", so the chart's blitz tag stands. He had seen both calls before he answered, and only
+  disputed clips went back to him, so the new numbers can only have gone up. Snaps where the readers agreed with a wrong tag would not show.
+- Saying "no blitz" every time scores 32 of 64. Saying "Cover 4" every time still matches the coverage score, so a real Cover 1 or 2 is untested.
 - **Nobody deep means Cover 0:** all 8 snaps both readers called 0-high were charted Cover 0, under both briefs. All 8 were short-yardage type runs.
+- **Added: ask about a blitz whenever both readers have nobody deep.** Three of the five misses (67, 69, 71) are quarterback leads from tight sets where
+  the backers disappear in the pile. Six of these 8 snaps were blitzes, and so were all 8 on the first defense. With the rule 14 of 16 blitzes are shown,
+  with one more false question (41). The rule was found on these snaps, so the next charted game is its real test.
 - Not perfectly blind: two readers reported seeing background notes with Coach's remark that the OPC disputes looked like "mostly cover 4 and no
   blitzes". The others may have had it too. That could push calls toward Cover 4. Next run: start readers without project notes.
 - Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and

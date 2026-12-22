@@ -159,8 +159,9 @@ Then I ran the same readers and brief on a second defense, 47 snaps I had charte
 Cover 4 on every pass. Only 6 of my 13 blitzes were put in front of me at first. I rewatched the disputed ones, eight of them with both calls
 hidden, and it became 9 of 11.
 
-A third test, 32 more snaps from that defense, was worse: agreed pressure was right 6 of 10, 7 of 12 blitzes were shown, and two Cover 1 snaps
-and a Cover 2 were all called Cover 4. Rewritten blitz instructions did no better, so I dropped them. The buttons stay off by default: I chart about 20 snaps,
+A third test, 32 more snaps from that defense, looked worse until I rewatched ten disputed clips. Agreed pressure went from 6 of 10 to 10 of 10,
+and agreed Cover 4 from 10 of 13 to 13 of 13. The readers still missed 5 of 16 blitzes, mostly run blitzes from tight sets, so the script now asks
+me about a blitz whenever both readers see nobody deep. Rewritten blitz instructions did no better, so I dropped them. The buttons stay off by default: I chart about 20 snaps,
 `agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
 
 The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.

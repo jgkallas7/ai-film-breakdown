@@ -16,8 +16,9 @@ Per clip (only clips that exactly two readers read):
 
 Buttons are OFF until the readers have been scored on THIS defense. On OPQ (80 wide-only snaps, 12/22) agreed Cover 4 / 3 / 0
 was right 56 of 58 and agreed pressure 16 of 17. On the next defense, OPA vs OPC (47 wide-only snaps), the same readers wrote Cover 4 on
-every pass: 13 of 20 on the first chart, 20 of 20 after Coach rewatched the misses, so a real Cover 2 is still untested. Agreed pressure
-was right 2 of 4 and 7 of Coach's 13 blitzes were not shown at all. The agreed shell held up on both.
+every pass: 13 of 20 on the first chart, 20 of 20 after Coach rewatched the misses; agreed pressure went from 2 of 4 to 4 of 4 the
+same way. In that defense's next test (32 snaps) agreed pressure was right 6 of 10, 5 of 12 blitzes were not shown at all, and two Cover 1
+snaps and a Cover 2 were agreed as Cover 4.
 
 So on each new defense: Coach charts about 20 snaps without seeing the reads, --key scores the agreed calls against them, and
 --buttons turns on only what passed.

@@ -161,7 +161,7 @@ those games plus 25 seeded random snaps, so blitzes are more common there than i
 - The one blitz missed by both was a nickel and a backer who triggered on a rollout; Coach's own note calls it a reaction.
 - One opponent. A 2-read swing is noise.
 
-### Second defense: coverage matched after a recheck, blitzes did not (12/22)
+### Second defense: coverage and blitzes matched only after rechecks (12/22)
 Same readers, same brief, OPA's defense vs OPC: all 47 snaps Coach had charted for coverage in October (a kneel left out), wide only.
 Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitzes. A blank BLITZ cell counts as no blitz.
 
@@ -169,9 +169,9 @@ Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitz
 |---|---|---|
 | Shell | 70 / 75 | 45 / 47 (judged by the shell the charted coverage implies; 44 before the recheck) |
 | Cover 4 from 2-high | 37 / 38 | 13 / 20 on the October chart, 20 / 20 after the recheck |
-| Pressure | 16 / 17 | 2 / 4 |
-| 4-man rush | 49 / 51 | 30 / 37 |
-| Blitzes shown to Coach at all | 19 / 21 | 6 / 13 (same after the recheck) |
+| Pressure | 16 / 17 | 2 / 4, then 4 / 4 after the rechecks |
+| 4-man rush | 49 / 51 | 30 / 37, then 35 / 37 |
+| Blitzes shown to Coach at all | 19 / 21 | 6 / 13, then 9 / 11, none shown wrongly |
 
 - **Recheck:** Coach watched the 7 misses plus clips 39 and 83 again and called all nine Cover 4 (they had been Cover 2 seven times, Cover 0 once,
   Cover 4 once). The readers' calls were on the page beside the old chart, so this was not a blind recheck.
@@ -180,9 +180,35 @@ Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitz
   OPQ had the same gap: a 2-high shell there nearly always was Cover 4.
 - **Blitz rule from Coach:** a backer who reacts to a rollout is not blitzing (tags came off clips 83 and 85). One who goes at the snap is, even if
   he reaches the line late (clip 98, which readers timed by when he crossed the line). Coach also added a nickel on 12 and the MIKE on 31, both
-  missed by both readers. The other disputes (9, 20, 32, 34, 57, 58, 76, 82) are with Coach, this time with both calls hidden.
+  missed by both readers.
+- **Blind recheck of the other eight disputes** (9, 20, 32, 34, 57, 58, 76, 82; chart and reader calls both hidden): Coach sided with the readers on
+  all eight. Only clips where the two disagreed went back to him, so the "after" numbers can only have gone up.
 - **Dropped:** a longer brief with the corner, safety, flat and route tells from Coach's coverage sheet. On the same 22 passes it got 18 of 18
   against 20 of 20, still Cover 4 almost every time.
+
+### Third test: new blitz instructions, no gain (run 21, 12/22)
+OPA's defense vs OPB, 32 wide-only snaps picked for 12 charted blitzes and real Cover 0 / 1 / 2, two readers per brief. The new brief
+timed a rusher by his first move instead of his arrival and made the reader account for every backer.
+
+| | Old brief | New brief |
+|---|---|---|
+| Blitz or not, each reader's calls | 43 / 64 | 42 / 64 |
+| Agreed pressure | 6 / 10 | 7 / 13 |
+| Agreed 4-man rush | 13 / 16 | 13 / 16 |
+| Blitzes shown to Coach at all | 7 / 12 | 8 / 12 |
+| Blitzes shown that Coach charted as none | 6 | 7 |
+| Agreed Cover 4 | 10 / 13 | 11 / 14 |
+| Agreed shell | 23 / 28 | 24 / 29 |
+
+- **Not installed.** It found one more blitz and added one more false one.
+- Saying "no blitz" every time scores 40 of 64, so blitz reading here is barely better than a guess.
+- Every reader showed a blitz on 61, 97, 100 and 108, which Coach charted as none. No reader showed one on 45, 69 and 110, which he charted as blitzes.
+  Nobody has rewatched these clips; the OPC recheck went the readers' way, but that does not settle these.
+- **Cover 1 and Cover 2 were missed.** Clips 14 and 30 (Cover 1) and 36 (Cover 2) were agreed Cover 4 under both briefs. Saying "Cover 4" every time
+  scores the same.
+- **Nobody deep means Cover 0:** all 8 snaps both readers called 0-high were charted Cover 0, under both briefs. All 8 were short-yardage type runs.
+- Not perfectly blind: two readers reported seeing background notes with Coach's remark that the OPC disputes looked like "mostly cover 4 and no
+  blitzes". The others may have had it too. That could push calls toward Cover 4. Next run: start readers without project notes.
 - Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
   `--buttons` turns on what passed.
 

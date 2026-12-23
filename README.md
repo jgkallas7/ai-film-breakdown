@@ -105,9 +105,9 @@ not uniform, so that spot is a judgment call.
 ### Coverage: pre-filled, not auto-accepted
 
 When both blind readers agreed on a coverage, they matched my call 24 of 26 times in October and 11 of 12 on the
-newer model. `scripts/agreed_calls.py` now pre-fills an agreed call in the film room for me to confirm. A
-Cover 4 from a two-high shell or a Cover 0 with nobody deep is a one-tap suggestion; any other agreed call is shown
-as a question with no button. Nothing is saved or printed until I tap.
+newer model. `scripts/agreed_calls.py` pre-fills an agreed call in the film room for me to confirm. Since December
+it also shows pressure and runs on wide film. A call gets a one-tap button only after the readers have been scored on that
+defense; until then it is a question. Nothing is saved or printed until I tap.
 
 ### The same readers on wide-angle film
 
@@ -141,6 +141,33 @@ to 4. Technique numbers went from 0 exact lines to 13 of 39, which sounds better
 I tried three more ways to read the line from the wide (marking helmets and field paint, calibrating on charted snaps from the same game,
 and solving the camera position from the paint). None passed 16. The press-box camera looks along the line of scrimmage, so six inches of
 helmet height moves a man most of a yard. The end-zone angle is the fix, not a better prompt.
+A fourth idea, working back from each lineman's first step after the snap, made the reads worse: of the 21 it changed, 7 were right
+before and 1 after.
+
+**Coverage and pressure from the wide worked on one defense and not on the next.** Two Opus 5.6 readers with a short brief (`skill/coverage_brief.md`), scored against
+my own charting. I set the rule on the first 40 snaps and checked it on 40 no reader had seen, including 15 blitzes picked on purpose:
+
+| Both readers agree | First 40 | New 40 |
+|---|---|---|
+| Coverage, one-tap calls (Cover 4, 3 or 0 with the matching shell) | 27 of 28 | 29 of 30 |
+| Shell | 34 of 37 | 36 of 38 |
+| Pressure | 3 of 4 | 13 of 13 |
+| My blitzes put in front of me (agreed, or one reader saw it) | 5 of 6 | 14 of 15 |
+
+Then I ran the same readers and brief on a second defense, 47 snaps I had charted in October. Agreed Cover 4 matched my chart
+13 of 20. I rewatched the misses and changed every one to Cover 4, so it is now 20 of 20. That was not a blind check, and the readers wrote
+Cover 4 on every pass. Only 6 of my 13 blitzes were put in front of me at first. I rewatched the disputed ones, eight of them with both calls
+hidden, and it became 9 of 11.
+
+A third test, 32 more snaps from that defense, looked worse until I rewatched ten disputed clips. Agreed pressure went from 6 of 10 to 10 of 10,
+and agreed Cover 4 from 10 of 13 to 13 of 13. The readers still missed 5 of 16 blitzes, mostly run blitzes from tight sets, so the script now asks
+me about a blitz whenever both readers see nobody deep. Rewritten blitz instructions did no better, so I dropped them.
+
+The fourth test used two one-high defenses. The readers had the shell right on all 28 snaps, so they are not just saying Cover 4. Their
+Cover 1 and Cover 3 calls disagreed with my chart on all 6, but I'm not sure of those tags myself, so my coverage scores mean agreement with my
+chart, not accuracy. They also hid all ten blitzes from a 3-down front, because the instructions wrongly said a blitz needs five men. Any backer or
+DB who goes at the snap is a blitz. With that fixed, a new 3-down game showed 7 of 9 tagged blitzes and one untagged. The buttons stay off by default: I chart about 20 snaps,
+`agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
 
 The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.
 
@@ -165,8 +192,8 @@ log"). A few that generalize beyond football:
 
 - Coverage is never written from frames without my confirmation. Single readers can't reliably tell the two
   safeties' depths apart; agreed calls are pre-filled for me to confirm (see above).
-- The line and blitz reads need a high end-zone camera. From a wide-only angle, exact lines were 0 of 100 and
-  blitzes caught 0 of 6 (11/10 test).
+- Line techniques need a high end-zone camera. From a wide-only angle the best method had 16 of 39 exact lines, and always
+  guessing the most common one gets 12.
 - Ball spots are about ±3 yards, worse on the far hash.
 - Telling whether the tight end is on or off the line from a sideline angle is hard, so those calls are marked
   low-confidence for review.
@@ -186,7 +213,7 @@ knowing what a correct read looks like, deciding what to measure, and not trusti
 | `skill/*_brief.md` | Instructions given to the reader, formation and front agents |
 | `skill/scout_questions.md` | My standing scouting questions; every report section has to answer one |
 | `skill/recognition_card.md` | Recognition card the readers use: technique numbers and the count rule for naming fronts |
-| `scripts/` | Frame extraction, snap strips, import builder, tag comparison, naming board, agreed-coverage pre-fill |
+| `scripts/` | Frame extraction, snap strips, import builder, tag comparison, naming board, coverage and pressure pre-fill |
 | `eval/` | The gold-set test: sample picker, scorer, score history, the brief under test; `score_opa.py` scores readers against my blind chart of one game |
 | `templates/front_board.html` | Page I use to name groups of similar fronts |
 

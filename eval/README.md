@@ -128,6 +128,133 @@ zoom crops and a picture of the reader's own marks), `score_wide.py` (scores a r
 - The rule stays: no technique number from the wide goes into the import or a report.
 - One reader a method and 39 snaps: 3 reads either way is noise. 13 against 16 is not a difference. 0 against 13 is.
 
+**First step after the snap (run 17): dropped.** `wide_brief.md` plus one step: follow each lineman for 0.8 s after the snap and work back
+to where he lined up. The reader wrote a line before stepping forward and one after.
+
+| | Exact, 39 wide-only snaps | Exact, 24 frozen-sample snaps from the wide |
+|---|---|---|
+| `wide_brief.md` | 16 | 6 |
+| Run 17, before the step | 16 | 9 |
+| Run 17, after the step | 14 | 5 |
+
+The step changed 21 lines: 7 were right before it, 1 after. Linemen slant and centers climb, so where a man ends up misleads more than it helps.
+Five reads put together (majority line) also stop at 16 of 39.
+
+## Coverage and pressure pre-fill from the wide (12/22)
+Two Opus 5.6 xhigh readers, wide-only games, Coach's own chart as the key. First 40 = the snaps above with the 11/10 prompt. New 40 = snaps no
+reader had seen, with `skill/coverage_brief.md` (shell, rush and coverage only; about 12 to 16 snaps, 7 to 12 minutes a reader). The rule
+"one tap for 4 from 2-high, 3 from 1-high, 0 from nobody deep" was set on the first 40. The new 40 = all 15 blitzes no reader had seen in
+those games plus 25 seeded random snaps, so blitzes are more common there than in a game.
+
+| | First 40 | New 40 |
+|---|---|---|
+| Shell, both agree | 34 / 37 | 36 / 38 |
+| One-tap Cover 4 | 19 / 19 | 18 / 19 |
+| One-tap Cover 3 | 8 / 9 | 7 / 7 |
+| One-tap Cover 0 | - | 4 / 4 |
+| Any other agreed coverage (question, no button) | 2 / 3 | 0 / 2 |
+| One-tap pressure | 3 / 4 | 13 / 13 |
+| One-tap 4-man rush | 28 / 29 | 21 / 22 |
+| Blitzes shown to Coach, as a button or a question | 5 / 6 | 14 / 15 |
+
+- The prompt and the snaps both changed between the two halves, so the jump on blitzes cannot be put down to the brief alone.
+- The one blitz missed by both was a nickel and a backer who triggered on a rollout; Coach's own note calls it a reaction.
+- One opponent. A 2-read swing is noise.
+
+### Second defense: coverage and blitzes matched only after rechecks (12/22)
+Same readers, same brief, OPA's defense vs OPC: all 47 snaps Coach had charted for coverage in October (a kneel left out), wide only.
+Coach's chart: Cover 4 28, Cover 2 15, Cover 0 2, Cover 3 1, Cover 1 1; 13 blitzes. A blank BLITZ cell counts as no blitz.
+
+| Both readers agree | OPQ, 80 snaps | OPA, 47 snaps |
+|---|---|---|
+| Shell | 70 / 75 | 45 / 47 (judged by the shell the charted coverage implies; 44 before the recheck) |
+| Cover 4 from 2-high | 37 / 38 | 13 / 20 on the October chart, 20 / 20 after the recheck |
+| Pressure | 16 / 17 | 2 / 4, then 4 / 4 after the rechecks |
+| 4-man rush | 49 / 51 | 30 / 37, then 35 / 37 |
+| Blitzes shown to Coach at all | 19 / 21 | 6 / 13, then 9 / 11, none shown wrongly |
+
+- **Recheck:** Coach watched the 7 misses plus clips 39 and 83 again and called all nine Cover 4 (they had been Cover 2 seven times, Cover 0 once,
+  Cover 4 once). The readers' calls were on the page beside the old chart, so this was not a blind recheck.
+- Both readers wrote Cover 4 on every pass they called, and saying "Cover 4" every time scores the same 20 of 20. So nothing here shows the
+  readers can spot a Cover 2. The 8 Cover 2 tags still on the chart are all runs, where the readers make no coverage call.
+  OPQ had the same gap: a 2-high shell there nearly always was Cover 4.
+- **Blitz rule from Coach:** a backer who reacts to a rollout is not blitzing (tags came off clips 83 and 85). One who goes at the snap is, even if
+  he reaches the line late (clip 98, which readers timed by when he crossed the line). Coach also added a nickel on 12 and the MIKE on 31, both
+  missed by both readers.
+- **Blind recheck of the other eight disputes** (9, 20, 32, 34, 57, 58, 76, 82; chart and reader calls both hidden): Coach sided with the readers on
+  all eight. Only clips where the two disagreed went back to him, so the "after" numbers can only have gone up.
+- **Dropped:** a longer brief with the corner, safety, flat and route tells from Coach's coverage sheet. On the same 22 passes it got 18 of 18
+  against 20 of 20, still Cover 4 almost every time.
+
+### Third test: new blitz instructions, no gain (run 21, 12/22)
+OPA's defense vs OPB, 32 wide-only snaps picked for 12 charted blitzes and real Cover 0 / 1 / 2, two readers per brief. The new brief
+timed a rusher by his first move instead of his arrival and made the reader account for every backer.
+
+After Coach rewatched ten disputed clips the numbers are (October chart in brackets):
+
+| | Old brief | New brief |
+|---|---|---|
+| Blitz or not, each reader's calls | 51 / 64 (43) | 50 / 64 (42) |
+| Agreed pressure | 10 / 10 (6) | 11 / 13 (7) |
+| Agreed 4-man rush | 13 / 16 | 13 / 16 |
+| Blitzes shown to Coach at all | 11 / 16 (7 / 12) | 12 / 16 (8 / 12) |
+| Shown, but not a blitz | 2 (6) | 3 (7) |
+| Agreed Cover 4 | 13 / 13 (10) | 14 / 14 (11) |
+| Agreed shell | 25 / 28 (23) | 26 / 29 (24) |
+
+- **Not installed.** It found one more blitz and added one more false one.
+- **Recheck:** Coach changed 61, 97, 100 and 108 to blitzes and 14, 30 and 36 to Cover 4, all as the readers had them. He kept 45 and 110 as blitzes,
+  which no reader saw. On 69 he answered "not sure, run blitz", so the chart's blitz tag stands. He had seen both calls before he answered, and only
+  disputed clips went back to him, so the new numbers can only have gone up. Snaps where the readers agreed with a wrong tag would not show.
+- Saying "no blitz" every time scores 32 of 64. Saying "Cover 4" every time still matches the coverage score, so a real Cover 1 or 2 is untested.
+- **Nobody deep means Cover 0:** all 8 snaps both readers called 0-high were charted Cover 0, under both briefs. All 8 were short-yardage type runs.
+- **Added: ask about a blitz whenever both readers have nobody deep.** Three of the five misses (67, 69, 71) are quarterback leads from tight sets where
+  the backers disappear in the pile. Six of these 8 snaps were blitzes, and so were all 8 on the first defense. With the rule 14 of 16 blitzes are shown,
+  with one more false question (41). The rule was found on these snaps, so the next charted game is its real test.
+- Not perfectly blind: two readers reported seeing background notes with Coach's remark that the OPC disputes looked like "mostly cover 4 and no
+  blitzes". The others may have had it too. That could push calls toward Cover 4. Next run: start readers without project notes.
+
+### Fourth test: one-high defenses (run 22, 12/22)
+Every defense tested so far lived in Cover 4, so nothing showed the readers could see anything else. Coach's tags hold two that do not: OPV vs OPA
+(13 snaps: 9 Cover 1, 4 Cover 3) and OPM (15 snaps from two games, all Cover 3). Two readers, current brief, wide only.
+
+| Both readers agree | OPV | OPM |
+|---|---|---|
+| Shell (1-high) | 13 / 13 | 15 / 15 |
+| Coverage | 0 / 6 | 4 / 4 |
+| Blitzes shown to Coach, before the fix | 0 / 10 | 2 / 2 |
+| Blitzes shown to Coach, after the fix | 9 / 10 | 2 / 2 |
+
+- **The readers do not just say Cover 4.** They called 1-high on all 28 snaps and never wrote Cover 4.
+- **Cover 1 or Cover 3 on OPV is unsettled, not a proven miss.** Five snaps charted Cover 1 were read as Cover 3 (corners bail on top) and one charted
+  Cover 3 as Cover 1. Coach says he is not sure of his own coverage tags (12/22), so nobody knows which side is right. Show "1-high" and ask.
+- **Every coverage score in this file is agreement with Coach's chart, not accuracy.** Some tags were changed after he saw the readers' calls. Nobody
+  else charts it: Coach says it is only them and Hudl Assist, and Assist leaves coverage and blitz blank in every export on file (12/22).
+- **So grade what the film shows, and leave the coverage name as a question.** Graded: safeties deep, whether each corner bails or stays on his man,
+  who carries the inside receivers, and who goes at the snap. The name (Cover 1, 3, match 3) is shown with that evidence and never scored as
+  right or wrong. On the 6 OPV snaps where the readers and the chart differ, both readers described the same picture every time: 5 with one
+  deep and the corners staying on top, 1 (48) with everybody running with a man. The two descriptions were compared by hand and Coach has not checked them.
+- Cover 2 still needs a test, graded the same way: two deep and corners sitting in the flat.
+- **The blitz misses were a definition problem.** OPV plays three down linemen, and Coach tags the backer who comes as the fourth rusher. The brief
+  says a blitz needs five. One reader had named that backer on 9 of the 10 blitzes and still wrote "none". `agreed_calls.py` now asks about any
+  named fourth rusher (`rrq` = `fourth`). On these 28 snaps it adds two questions where the chart has no blitz tag (OPV 4, OPM 61). On the 159 snaps of the earlier tests it adds one, also wrong.
+- Not perfectly blind: all four readers saw project notes, including one that this coordinator plays match 3 or match 1.
+
+### Fifth test: the blitz rule itself (run 23, 12/22)
+Coach: a five-man minimum is wrong. **Any backer or DB who goes at the snap is a blitz, however many come.** The brief now says so. OPE vs another opponent,
+a 3-down defense, 18 snaps: 9 tagged as blitzes, 9 with no tag. Two readers per brief.
+
+| | Five-man rule | Five-man rule + `fourth` question | New rule |
+|---|---|---|---|
+| Tagged blitzes shown to Coach | 6 / 9 | 8 / 9 | 7 / 9 |
+| Shown with no blitz tag | 0 | 5 | 1 |
+
+- **Installed.** Coach set the rule, and it beats the `fourth` patch on false questions (1 against 5). The patch stays for older read files.
+- The one extra (48) was called by both readers, and a blank tag may only mean nobody looked. Missed by both: 86 and 116.
+- OPV was not reread under the new rule, because the readers had seen notes about its blitzes.
+- Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
+  `--buttons` turns on what passed.
+
 ## Timing bug fixed 12/22
 Strip pictures were taken half a step after the time printed on them (0.5 s on `snap_strip.py`, 0.25 s on the test strips): ffmpeg's `fps`
 filter rounds to the nearest slot. `round=up` fixes it. Every run through 13 used the old strips, so a run on new strips has one more thing changed.

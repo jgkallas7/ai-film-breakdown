@@ -10,6 +10,7 @@ Per clip (only clips that exactly two readers read):
   rcq  a coverage both wrote (e.g. 'Cover 4'): shown as a question with no button
   rrq  'both' = both readers saw a blitz; 'one' = only one did, or either wrote a sim: a question with no button;
        'zero' = neither did, but both had nobody deep: ask Coach anyway, short-yardage run blitzes hide in the pile
+       'fourth' = neither called a blitz, but a reader named a backer or DB as the fourth rusher (3-down front): Coach tags that man
   rw   who came, in each reader's words
   rn   2 = these calls come from two readers
   rc   one-tap coverage and
@@ -113,7 +114,7 @@ def print_score(calls, key):
         if rush in ('pressure', '4'):
             n['pressure' if rush == 'pressure' else '4man', kb == (rush == 'pressure')] += 1
         if kb:
-            n['blitzes shown at all', rush in ('pressure', 'one', 'zero')] += 1
+            n['blitzes shown at all', rush in ('pressure', 'one', 'zero', 'fourth')] += 1
     print("\nAgainst Coach's chart (right / total):")
     for name in sorted({k for k, _ in n}):
         print(f"  {name:<22}{n[name, True]:>3} / {n[name, True] + n[name, False]}")
@@ -166,6 +167,8 @@ def main(argv):
         rush = r1 if r1 == r2 and r1 in ('pressure', '4') else 'one' if {'pressure', 'sim'} & {r1, r2} else None
         if s1 == s2 == '0' and rush not in ('pressure', 'one') and None not in (r1, r2):
             rush = 'zero'
+        if rush in (None, '4', 'zero') and who(rd):
+            rush = 'fourth'
         if rush == 'pressure' and 'pressure' in buttons:
             row['rr'] = 'pressure'
         elif rush == '4' and '4man' in buttons:
@@ -174,7 +177,9 @@ def main(argv):
             row['rrq'] = 'both' if rush == 'pressure' else 'one'
         elif rush == 'zero':
             row['rrq'], row['rw'] = 'zero', 'Nobody deep. Neither reader saw a blitz; check for a run blitz.'
-        if rush in ('pressure', 'one') and who(rd):
+        elif rush == 'fourth':
+            row['rrq'] = 'fourth'
+        if rush in ('pressure', 'one', 'fourth') and who(rd):
             row['rw'] = who(rd)
         calls[clip] = (c1 if c1 == c2 and (c1, s1) in EARNED and s1 == s2 else None, rush)
         if row:

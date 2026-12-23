@@ -213,6 +213,25 @@ After Coach rewatched ten disputed clips the numbers are (October chart in brack
   with one more false question (41). The rule was found on these snaps, so the next charted game is its real test.
 - Not perfectly blind: two readers reported seeing background notes with Coach's remark that the OPC disputes looked like "mostly cover 4 and no
   blitzes". The others may have had it too. That could push calls toward Cover 4. Next run: start readers without project notes.
+
+### Fourth test: one-high defenses (run 22, 12/22)
+Every defense tested so far lived in Cover 4, so nothing showed the readers could see anything else. Coach's tags hold two that do not: OPV vs OPA
+(13 snaps: 9 Cover 1, 4 Cover 3) and OPM (15 snaps from two games, all Cover 3). Two readers, current brief, wide only.
+
+| Both readers agree | OPV | OPM |
+|---|---|---|
+| Shell (1-high) | 13 / 13 | 15 / 15 |
+| Coverage | 0 / 6 | 4 / 4 |
+| Blitzes shown to Coach, before the fix | 0 / 10 | 2 / 2 |
+| Blitzes shown to Coach, after the fix | 9 / 10 | 2 / 2 |
+
+- **The readers do not just say Cover 4.** They called 1-high on all 28 snaps and never wrote Cover 4.
+- **They cannot split Cover 1 from Cover 3 against a match team.** On OPV they had five Cover 1 snaps as Cover 3 (corners bail on top) and one Cover 3 as
+  Cover 1. That coordinator calls match 3 and match 1. Do not show a Cover 1 or 3 call as proven; show "1-high" and let Coach pick.
+- **The blitz misses were a definition problem.** OPV plays three down linemen, and Coach tags the backer who comes as the fourth rusher. The brief
+  says a blitz needs five. One reader had named that backer on 9 of the 10 blitzes and still wrote "none". `agreed_calls.py` now asks about any
+  named fourth rusher (`rrq` = `fourth`). On these 28 snaps it adds two questions where the chart has no blitz tag (OPV 4, OPM 61). On the 159 snaps of the earlier tests it adds one, also wrong.
+- Not perfectly blind: all four readers saw project notes, including one that this coordinator plays match 3 or match 1.
 - Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
   `--buttons` turns on what passed.
 

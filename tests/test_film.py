@@ -132,6 +132,13 @@ def test_nobody_deep_always_asks_about_a_blitz(tmp_path):
     assert 'rrq' not in _agreed(tmp_path, four, {})
 
 
+def test_a_backer_as_the_fourth_rusher_is_asked_about(tmp_path):
+    named = {'rush_who': ['#5 backer, interior gap']}
+    got = _agreed(tmp_path, named, {}, '--buttons', 'pressure,4man')
+    assert got['rrq'] == 'fourth' and 'rr' not in got and '#5' in got['rw']
+    assert _agreed(tmp_path, BLITZ, named)['rrq'] == 'one'
+
+
 def test_agreed_pressure(tmp_path):
     on = ('--buttons', 'pressure,4man')
     assert _agreed(tmp_path, BLITZ, BLITZ, *on)['rr'] == 'pressure'

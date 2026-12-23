@@ -161,7 +161,11 @@ hidden, and it became 9 of 11.
 
 A third test, 32 more snaps from that defense, looked worse until I rewatched ten disputed clips. Agreed pressure went from 6 of 10 to 10 of 10,
 and agreed Cover 4 from 10 of 13 to 13 of 13. The readers still missed 5 of 16 blitzes, mostly run blitzes from tight sets, so the script now asks
-me about a blitz whenever both readers see nobody deep. Rewritten blitz instructions did no better, so I dropped them. The buttons stay off by default: I chart about 20 snaps,
+me about a blitz whenever both readers see nobody deep. Rewritten blitz instructions did no better, so I dropped them.
+
+The fourth test used two one-high defenses. The readers had the shell right on all 28 snaps, so they are not just saying Cover 4. They could not
+tell match 1 from match 3 (0 of 6). They also hid nine of ten blitzes from a 3-down front because the backer was only the fourth rusher, so the
+script now asks about him. The buttons stay off by default: I chart about 20 snaps,
 `agreed_calls.py --key` scores the readers on them, and only calls that pass get a button.
 
 The audit also found that strip pictures were taken half a second after the time printed on them. That is fixed, and `tests/` now covers it.

@@ -14,8 +14,9 @@ Coach only when both wrote the same thing, so an honest "unclear" costs nothing 
 3. **Rush.** Step +0.3, +0.6, +1.0, +1.5 s. Write down every man who crosses the line to rush the passer (on a run: who attacks a gap
    from the snap without reading). `rushers` = the count. `rush_who` = every rusher who is not a down lineman or a standing end on the
    line: number, where he lined up, gap he came through.
-   `pressure` = "blitz" (a backer or defensive back rushes from the snap and 5 or more come), "sim" (a backer or back rushes, a lineman
-   drops, 4 come), "stunt only", or "none".
+   `pressure` = "blitz" (any backer or defensive back goes at the snap, no matter how many come in all: three linemen and the MIKE is a
+   blitz), "sim" (the same, but a lineman drops out to replace him), "stunt only", or "none".
+   So if `rush_who` names anyone who went at the snap, `pressure` is "blitz" or "sim", never "none".
    - A backer who steps up and stops, follows the back, or comes late once the quarterback leaves the pocket did not blitz.
    - Backers flowing with a run, an RPO or a play fake are fitting the run, not blitzing. A man already through the line before the
      fake is over did blitz.

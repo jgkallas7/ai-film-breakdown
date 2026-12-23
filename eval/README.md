@@ -226,12 +226,27 @@ Every defense tested so far lived in Cover 4, so nothing showed the readers coul
 | Blitzes shown to Coach, after the fix | 9 / 10 | 2 / 2 |
 
 - **The readers do not just say Cover 4.** They called 1-high on all 28 snaps and never wrote Cover 4.
-- **They cannot split Cover 1 from Cover 3 against a match team.** On OPV they had five Cover 1 snaps as Cover 3 (corners bail on top) and one Cover 3 as
-  Cover 1. That coordinator calls match 3 and match 1. Do not show a Cover 1 or 3 call as proven; show "1-high" and let Coach pick.
+- **Cover 1 or Cover 3 on OPV is unsettled, not a proven miss.** Five snaps charted Cover 1 were read as Cover 3 (corners bail on top) and one charted
+  Cover 3 as Cover 1. Coach says he is not sure of his own coverage tags (12/22), so nobody knows which side is right. Show "1-high" and ask.
+- **Every coverage score in this file is agreement with Coach's chart, not accuracy.** Some tags were changed after he saw the readers' calls. A real
+  accuracy score needs film where the defense's own staff logged the call. Cover 2 still needs a test too.
 - **The blitz misses were a definition problem.** OPV plays three down linemen, and Coach tags the backer who comes as the fourth rusher. The brief
   says a blitz needs five. One reader had named that backer on 9 of the 10 blitzes and still wrote "none". `agreed_calls.py` now asks about any
   named fourth rusher (`rrq` = `fourth`). On these 28 snaps it adds two questions where the chart has no blitz tag (OPV 4, OPM 61). On the 159 snaps of the earlier tests it adds one, also wrong.
 - Not perfectly blind: all four readers saw project notes, including one that this coordinator plays match 3 or match 1.
+
+### Fifth test: the blitz rule itself (run 23, 12/22)
+Coach: a five-man minimum is wrong. **Any backer or DB who goes at the snap is a blitz, however many come.** The brief now says so. OPE vs another opponent,
+a 3-down defense, 18 snaps: 9 tagged as blitzes, 9 with no tag. Two readers per brief.
+
+| | Five-man rule | Five-man rule + `fourth` question | New rule |
+|---|---|---|---|
+| Tagged blitzes shown to Coach | 6 / 9 | 8 / 9 | 7 / 9 |
+| Shown with no blitz tag | 0 | 5 | 1 |
+
+- **Installed.** Coach set the rule, and it beats the `fourth` patch on false questions (1 against 5). The patch stays for older read files.
+- The one extra (48) was called by both readers, and a blank tag may only mean nobody looked. Missed by both: 86 and 116.
+- OPV was not reread under the new rule, because the readers had seen notes about its blitzes.
 - Decision: no buttons by default. `agreed_calls.py --key <coach export>` scores the calls on about 20 charted snaps of the new defense, and
   `--buttons` turns on what passed.
 

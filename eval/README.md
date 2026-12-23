@@ -228,8 +228,13 @@ Every defense tested so far lived in Cover 4, so nothing showed the readers coul
 - **The readers do not just say Cover 4.** They called 1-high on all 28 snaps and never wrote Cover 4.
 - **Cover 1 or Cover 3 on OPV is unsettled, not a proven miss.** Five snaps charted Cover 1 were read as Cover 3 (corners bail on top) and one charted
   Cover 3 as Cover 1. Coach says he is not sure of his own coverage tags (12/22), so nobody knows which side is right. Show "1-high" and ask.
-- **Every coverage score in this file is agreement with Coach's chart, not accuracy.** Some tags were changed after he saw the readers' calls. A real
-  accuracy score needs film where the defense's own staff logged the call. Cover 2 still needs a test too.
+- **Every coverage score in this file is agreement with Coach's chart, not accuracy.** Some tags were changed after he saw the readers' calls. Nobody
+  else charts it: Coach says it is only them and Hudl Assist, and Assist leaves coverage and blitz blank in every export on file (12/22).
+- **So grade what the film shows, and leave the coverage name as a question.** Graded: safeties deep, whether each corner bails or stays on his man,
+  who carries the inside receivers, and who goes at the snap. The name (Cover 1, 3, match 3) is shown with that evidence and never scored as
+  right or wrong. On the 6 OPV snaps where the readers and the chart differ, both readers described the same picture every time: 5 with one
+  deep and the corners staying on top, 1 (48) with everybody running with a man. The two descriptions were compared by hand and Coach has not checked them.
+- Cover 2 still needs a test, graded the same way: two deep and corners sitting in the flat.
 - **The blitz misses were a definition problem.** OPV plays three down linemen, and Coach tags the backer who comes as the fourth rusher. The brief
   says a blitz needs five. One reader had named that backer on 9 of the 10 blitzes and still wrote "none". `agreed_calls.py` now asks about any
   named fourth rusher (`rrq` = `fourth`). On these 28 snaps it adds two questions where the chart has no blitz tag (OPV 4, OPM 61). On the 159 snaps of the earlier tests it adds one, also wrong.

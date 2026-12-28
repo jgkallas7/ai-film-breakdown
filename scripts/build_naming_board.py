@@ -62,8 +62,6 @@ def coarse(seq, has_s):
     side = lambda xs: "/".join(sorted({r for r, _, _ in xs})) or "-"
     shade = [x for x in seq if x[1] in ("1", "2i")]
     guard = [x for x in seq if x[1] in ("2", "3", "4i")]
-    ups = [x for x in seq if x[2] == "stand"]
-    nine = any(x[1] in ("7/9", "7", "9", "wide") for x in seq)
     nose0 = any(x[1] == "0" for x in seq)
     S, W = ("strength", "weak") if has_s else ("R", "L")
     nm = lambda r: {"S": S, "W": W, "L": "L", "R": "R"}.get(r, r)

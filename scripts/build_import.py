@@ -129,7 +129,6 @@ def backfield(f):
 KICK_KINDS = {"kickoff": ("KO", "KO Rec"), "onside": ("Onside Kick", "Onside Kick Rec"),
               "punt": ("Punt", "Punt Rec"), "pat_kick": ("Extra Pt.", "Extra Pt. Block"),
               "fg": ("FG", "FG Block")}
-SHELL = {"1-high": "1 High", "2-high": "2 High", "0-high": "0 High"}
 
 
 def front_label(df):
